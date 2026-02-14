@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Journal - Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    font-family:'DM Sans',sans-serif;
+    background:#0a0508;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+.poster {
+    width:100%;
+    max-width:900px;
+    background:linear-gradient(135deg,#2a1520 0%,#1e0f18 50%,#2a1520 100%);
+    border-radius:40px;
+    overflow:hidden;
+    box-shadow:0 30px 90px rgba(0,0,0,0.8),0 0 100px rgba(244,160,181,0.1);
+    position:relative;
+}
+/* Background patterns */
+.bg-pattern {
+    position:absolute;
+    inset:0;
+    opacity:0.08;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(244,160,181,0.4) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(232,193,122,0.4) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(107,203,155,0.3) 0%, transparent 50%);
+    animation:pulse 8s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%,100%{opacity:0.08; transform:scale(1);}
+    50%{opacity:0.12; transform:scale(1.05);}
+}
+/* Floating particles */
+.particle {
+    position:absolute;
+    background:radial-gradient(circle, rgba(244,160,181,0.6), transparent);
+    border-radius:50%;
+    animation: float-particle 15s infinite;
+}
+.particle:nth-child(1){width:8px; height:8px; top:20%; left:10%; animation-delay:0s;}
+.particle:nth-child(2){width:6px; height:6px; top:60%; left:80%; animation-delay:3s;}
+.particle:nth-child(3){width:10px; height:10px; top:80%; left:30%; animation-delay:6s;}
+.particle:nth-child(4){width:7px; height:7px; top:40%; left:70%; animation-delay:9s;}
+@keyframes float-particle {0%,100%{transform:translateY(0) translateX(0); opacity:0;}10%{opacity:0.4;}90%{opacity:0.4;}50%{transform:translateY(-50px) translateX(20px);opacity:0.8;}}
+
+/* Header */
+.header {
+background:linear-gradient(135deg, rgba(244,160,181,0.2), rgba(232,193,122,0.15));
+padding:70px 50px 50px;
+text-align:center;
+position:relative;
+border-bottom:2px solid rgba(244,160,181,0.15);
+}
+.bismillah {
+font-family:‘Amiri’,serif;
+font-size:32px;
+color:#e8c17a;
+margin-bottom:20px;
+text-shadow:0 0 30px rgba(232,193,122,0.4);
+animation:glow 3s ease-in-out infinite;
+}
+@keyframes glow {
+0%,100%{text-shadow:0 0 20px rgba(232,193,122,0.3);}
+50%{text-shadow:0 0 40px rgba(232,193,122,0.6);}
+}
+.crescent-container {position:relative; display:inline-block; margin-bottom:25px;}
+.crescent {font-size:100px; filter:drop-shadow(0 10px 40px rgba(232,193,122,0.4)); animation:float 4s ease-in-out infinite; position:relative; z-index:2;}
+.crescent-glow {position:absolute; inset:-20px; background:radial-gradient(circle, rgba(232,193,122,0.2), transparent); border-radius:50%; animation:pulse-glow 3s ease-in-out infinite;}
+@keyframes pulse-glow {0%,100%{transform:scale(0.9);opacity:0.5;}50%{transform:scale(1.1);opacity:0.8;}}
+@keyframes float {0%,100%{transform:translateY(0px) rotate(0deg);}50%{transform:translateY(-15px) rotate(5deg);}}
+.title {
+font-family:‘Cormorant’,serif;
+font-size:72px;
+font-weight:700;
+background:linear-gradient(135deg,#f4a0b5 0%,#e8c17a 50%,#f4a0b5 100%);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:15px;
+letter-spacing:4px;
+text-transform:uppercase;
+display:inline-block;
+position:relative;
+}
+.title::after {
+content:’’;
+position:absolute;
+bottom:-10px;
+left:50%;
+transform:translateX(-50%);
+width:150px;
+height:3px;
+background:linear-gradient(90deg, transparent,#e8c17a, transparent);
+}
+.subtitle {font-size:20px;color:rgba(245,230,234,0.8); font-weight:600; letter-spacing:5px; text-transform:uppercase; margin-top:20px;}
+
+/* Main Content */
+.main-content {padding:60px 50px;}
+.tagline {
+font-family:‘Cormorant’,serif;
+font-size:34px;
+color:#f5e6ea;
+text-align:center;
+margin-bottom:50px;
+line-height:1.6;
+font-weight:600;
+font-style:italic;
+}
+.tagline::before,.tagline::after{content:‘✦’; color:#e8c17a;margin:0 15px;font-size:24px;}
+
+/* Hero Section */
+.hero-section{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:50px; align-items:center;}
+.phone-mockup{width:100%; max-width:300px; height:600px; margin:0 auto; background:linear-gradient(135deg,#1e0f18,#2a1520); border-radius:45px; padding:15px; box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 1px rgba(244,160,181,0.2), inset 0 0 50px rgba(244,160,181,0.05); position:relative; transition:transform 0.3s ease;}
+.phone-mockup:hover{transform:translateY(-10px);}
+.phone-notch{position:absolute; top:15px; left:50%; transform:translateX(-50%); width:150px; height:30px; background:#0a0508; border-radius:0 0 20px 20px; z-index:10;}
+.phone-screen{width:100%; height:100%; background:linear-gradient(135deg,#2a1520,#1e0f18); border-radius:35px; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 25px; text-align:center; position:relative;}
+.phone-screen::before{content:’’; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%, rgba(244,160,181,0.1)0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(232,193,122,0.08)0%, transparent 50%);}
+.screen-content{position:relative; z-index:2;}
+.phone-icon{font-size:90px; margin-bottom:25px; animation:float 3s ease-in-out infinite; filter:drop-shadow(0 10px 30px rgba(244,160,181,0.3));}
+.phone-title{font-family:‘Cormorant’,serif; font-size:32px;color:#e8c17a; font-weight:700;margin-bottom:15px; letter-spacing:2px;}
+.phone-features{font-size:15px; color:rgba(245,230,234,0.7); line-height:1.8;}
+.phone-features div{margin:8px 0;}
+
+/* Hero text styles */
+.hero-text {display:flex; flex-direction:column; gap:20px;}
+.highlight-badge {background:linear-gradient(135deg,#f4a0b5,#e8c17a); color:#1e0f18; padding:8px 16px; border-radius:20px; font-size:14px; font-weight:700; display:inline-block; width:fit-content;}
+.highlight-title {font-family:‘Cormorant’,serif; font-size:38px; color:#f4a0b5; font-weight:700; line-height:1.3;}
+.highlight-number {font-size:72px; font-weight:800; background:linear-gradient(135deg,#f4a0b5,#e8c17a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+.highlight-desc {font-size:18px; color:#f5e6ea; line-height:1.6;}
+.categories-preview {display:flex; flex-wrap:wrap; gap:10px; margin-top:15px;}
+.category-tag {background:rgba(244,160,181,0.15); border:1px solid rgba(244,160,181,0.3); color:#f4a0b5; padding:6px 14px; border-radius:15px; font-size:13px; font-weight:600;}
+
+/* Features Grid */
+.features-section{margin:60px 0;}
+.section-title{font-family:‘Cormorant’,serif; font-size:36px; color:#f4a0b5; text-align:center; margin-bottom:40px; font-weight:700; position:relative;}
+.section-title::before{content:‘◆’; color:#e8c17a;margin-right:15px;font-size:24px;}
+.section-title::after{content:‘◆’; color:#e8c17a;margin-left:15px;font-size:24px;}
+.features-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+.feature{background:rgba(255,200,215,0.05); border:1px solid rgba(255,180,200,0.12); border-radius:20px; padding:30px 20px; text-align:center; transition:all 0.4s cubic-bezier(0.4,0,0.2,1); position:relative; overflow:hidden;}
+.feature::before{content:’’; position:absolute; inset:0; background:linear-gradient(135deg, rgba(244,160,181,0.1), rgba(232,193,122,0.05)); opacity:0; transition:opacity 0.4s ease;}
+.feature:hover{background:rgba(255,200,215,0.1); border-color:rgba(244,160,181,0.3); transform:translateY(-8px) scale(1.02); box-shadow:0 15px 40px rgba(244,160,181,0.2);}
+.feature:hover::before{opacity:1;}
+.feature-icon{font-size:52px;margin-bottom:18px; filter:drop-shadow(0 5px 15px rgba(244,160,181,0.3)); transition: transform 0.3s ease; position:relative; z-index:2;}
+.feature:hover .feature-icon{transform:scale(1.2) rotate(5deg);}
+.feature-title{font-size:16px; font-weight:700; color:#f4a0b5; margin-bottom:10px; position:relative; z-index:2;}
+.feature-desc{font-size:13px; color:rgba(245,230,234,0.65); line-height:1.5; position:relative; z-index:2;}
+
+/* Verse Box */
+.verse-box{background:linear-gradient(135deg, rgba(244,160,181,0.08), rgba(232,193,122,0.05)); border-left:5px solid #e8c17a; border-radius:15px; padding:35px; margin:50px 0; position:relative;}
+.verse-box::before{content:’”’; position:absolute; top:-20px; left:30px; font-family:‘Cormorant’,serif; font-size:120px; color:rgba(232,193,122,0.15); line-height:1;}
+.verse-arabic{font-family:‘Amiri’,serif; font-size:28px;color:#e8c17a;text-align:center; direction:rtl; line-height:2;margin-bottom:20px;}
+.verse-translation{font-family:‘Cormorant’,serif; font-size:20px; color:#f5e6ea;text-align:center;font-style:italic; line-height:1.8;margin-bottom:15px;}
+.verse-reference{text-align:center; font-size:14px; color:rgba(245,230,234,0.5);}
+
+/* Contact Form */
+section.dark{background:rgba(0,0,0,0.4); padding:50px 30px; border-radius:20px; margin:50px 0;}
+section.dark h2{font-family:‘Cormorant’,serif;font-size:28px;color:#f4a0b5; text-align:center; margin-bottom:30px;}
+section.dark form{display:flex; flex-direction:column; gap:15px; max-width:500px; margin:0 auto;}
+section.dark input, section.dark textarea{padding:12px 15px; border-radius:10px; border:none; font-size:14px;}
+section.dark button.btn{background:linear-gradient(135deg,#f4a0b5,#e8c17a); color:#1e0f18; padding:15px; border:none; border-radius:25px; font-weight:700; cursor:pointer; transition:0.3s;}
+section.dark button.btn:hover{transform:scale(1.05);}
+
+/* CTA */
+section.reveal{margin:50px 0;text-align:center; opacity:0; transform:translateY(40px); transition:all 1s ease;}
+section.reveal.show{opacity:1; transform:translateY(0);}
+section.reveal h2{font-family:‘Cormorant’,serif;font-size:28px;color:#f4a0b5;margin-bottom:15px;}
+section.reveal p{font-size:18px;color:#f5e6ea; margin-bottom:20px;}
+section.reveal .btn{padding:15px 30px; background:linear-gradient(135deg,#f4a0b5,#e8c17a); color:#1e0f18; font-weight:700; text-decoration:none; border-radius:25px; transition:0.3s; display:inline-block;}
+section.reveal .btn:hover{transform:scale(1.05);}
+
+/* Footer */
+footer{background:linear-gradient(135deg, rgba(244,160,181,0.1), rgba(232,193,122,0.05)); padding:40px 30px; text-align:center; border-top:2px solid rgba(244,160,181,0.15);}
+footer p{color:#f5e6ea; margin-bottom:10px;}
+
+/* RESPONSIVE DESIGN - Mobile */
+@media (max-width: 768px) {
+body {padding: 10px;}
+
+```
+.poster {
+    border-radius: 25px;
+    max-width: 100%;
+}
+
+/* Header responsive */
+.header {
+    padding: 40px 25px 30px;
+}
+
+.bismillah {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.crescent {
+    font-size: 60px;
+}
+
+.title {
+    font-size: 42px;
+    letter-spacing: 2px;
+}
+
+.title::after {
+    width: 100px;
+    height: 2px;
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+/* Main content responsive */
+.main-content {
+    padding: 40px 25px;
+}
+
+.tagline {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+.tagline::before, .tagline::after {
+    font-size: 18px;
+    margin: 0 8px;
+}
+
+/* Hero section - Stack vertically on mobile */
+.hero-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.phone-mockup {
+    max-width: 260px;
+    height: 520px;
+}
+
+.phone-notch {
+    width: 120px;
+    height: 25px;
+}
+
+.phone-screen {
+    padding: 30px 20px;
+}
+
+.phone-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.phone-title {
+    font-size: 26px;
+}
+
+.phone-features {
+    font-size: 14px;
+}
+
+/* Hero text responsive */
+.hero-text {
+    text-align: center;
+    align-items: center;
+}
+
+.highlight-badge {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.highlight-title {
+    font-size: 28px;
+}
+
+.highlight-number {
+    font-size: 52px;
+}
+
+.highlight-desc {
+    font-size: 16px;
+}
+
+.categories-preview {
+    justify-content: center;
+    gap: 8px;
+}
+
+.category-tag {
+    font-size: 11px;
+    padding: 5px 10px;
+}
+
+/* Features section responsive */
+.features-section {
+    margin: 40px 0;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.section-title::before,
+.section-title::after {
+    font-size: 18px;
+    margin: 0 10px;
+}
+
+/* Features grid - 2 columns on mobile */
+.features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.feature {
+    padding: 25px 15px;
+}
+
+.feature-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.feature-title {
+    font-size: 14px;
+}
+
+.feature-desc {
+    font-size: 12px;
+}
+
+/* Verse box responsive */
+.verse-box {
+    padding: 25px 20px;
+    margin: 35px 0;
+    border-left-width: 3px;
+}
+
+.verse-box::before {
+    font-size: 80px;
+    top: -15px;
+    left: 15px;
+}
+
+.verse-arabic {
+    font-size: 22px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.verse-translation {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.verse-reference {
+    font-size: 13px;
+}
+
+/* Contact form responsive */
+section.dark {
+    padding: 35px 20px;
+    margin: 35px 0;
+}
+
+section.dark h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+section.dark form {
+    gap: 12px;
+}
+
+section.dark input,
+section.dark textarea {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+section.dark button.btn {
+    padding: 12px;
+    font-size: 15px;
+}
+
+/* CTA responsive */
+section.reveal {
+    margin: 35px 0;
+}
+
+section.reveal h2 {
+    font-size: 24px;
+}
+
+section.reveal p {
+    font-size: 16px;
+    padding: 0 10px;
+}
+
+section.reveal .btn {
+    padding: 12px 25px;
+    font-size: 15px;
+}
+
+/* Footer responsive */
+footer {
+    padding: 30px 20px;
+}
+
+footer p {
+    font-size: 14px;
+}
+```
+
+}
+
+/* RESPONSIVE DESIGN - Very small mobile (< 480px) */
+@media (max-width: 480px) {
+.title {
+font-size: 36px;
+}
+
+```
+.tagline {
+    font-size: 20px;
+}
+
+/* Features grid - 1 column on very small screens */
+.features-grid {
+    grid-template-columns: 1fr;
+}
+
+.phone-mockup {
+    max-width: 240px;
+    height: 480px;
+}
+
+.highlight-title {
+    font-size: 24px;
+}
+
+.highlight-number {
+    font-size: 48px;
+}
+```
+
+}
+
+/* RESPONSIVE DESIGN - Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+.poster {
+max-width: 750px;
+}
+
+```
+.header {
+    padding: 60px 40px 40px;
+}
+
+.title {
+    font-size: 60px;
+}
+
+.main-content {
+    padding: 50px 40px;
+}
+
+.tagline {
+    font-size: 28px;
+}
+
+.hero-section {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature {
+    padding: 25px 18px;
+}
+
+.feature-icon {
+    font-size: 46px;
+}
+```
+
+}
+</style>
+
+</head>
+<body>
+<div class="poster">
+<div class="bg-pattern"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+<!-- Header -->
+
+<div class="header">
+<div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div class="crescent-container"><div class="crescent-glow"></div><div class="crescent">🌙</div></div>
+<h1 class="title">Noor Journal</h1>
+<p class="subtitle">Votre Compagnon Spirituel Quotidien</p>
+</div>
+
+<!-- Main Content -->
+
+<div class="main-content">
+<p class="tagline">Transformez votre pratique islamique<br>en une expérience organisée et motivante</p>
+
+<!-- Hero Section -->
+
+<div class="hero-section">
+<div class="phone-mockup">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+<div class="screen-content">
+<div class="phone-icon">📿</div>
+<div class="phone-title">Tout en Un</div>
+<div class="phone-features">
+<div>🕌 Prières • 📿 Dhikr</div>
+<div>📖 Coran • 🌙 Ramadan</div>
+<div>🔍 Versets • 💝 Sadaqa</div>
+<div>🎯 Objectifs • 📊 Stats</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="hero-text">
+<span class="highlight-badge">🔥 Innovation Majeure</span>
+<h2 class="highlight-title">Le Coran à Portée de Recherche</h2>
+<div class="highlight-number">150+</div>
+<p class="highlight-desc"><strong>Versets du Coran</strong> organisés en <strong>20 catégories thématiques</strong></p>
+<div class="categories-preview">
+<span class="category-tag">Foi & Tawhid</span>
+<span class="category-tag">Prière</span>
+<span class="category-tag">Ramadan</span>
+<span class="category-tag">Parents</span>
+<span class="category-tag">Patience</span>
+<span class="category-tag">Charité</span>
+<span class="category-tag">Justice</span>
+<span class="category-tag">+13 autres</span>
+</div>
+</div>
+</div>
+
+<!-- Features Section -->
+
+<div class="features-section">
+<h3 class="section-title">Fonctionnalités Complètes</h3>
+<div class="features-grid">
+<div class="feature"><div class="feature-icon">🕌</div><div class="feature-title">5 Prières</div><div class="feature-desc">Horaires en temps réel + suivi quotidien pour ne jamais manquer une prière.</div></div>
+<div class="feature"><div class="feature-icon">📿</div><div class="feature-title">Dhikr</div><div class="feature-desc">6 compteurs avec objectifs personnalisables, historique et rappels.</div></div>
+<div class="feature"><div class="feature-icon">📖</div><div class="feature-title">Coran 30 Jours</div><div class="feature-desc">Suivi complet, lecture planifiée et 50 versets par thème pour mieux mémoriser et méditer.</div></div>
+<div class="feature"><div class="feature-icon">🌙</div><div class="feature-title">Ramadan 2026</div><div class="feature-desc">Mode automatique, suivi du Laylat al-Qadr et rappels personnalisés.</div></div>
+
+<div class="feature"><div class="feature-icon">🔍</div><div class="feature-title">Recherche Versets</div>
+<div class="feature-desc">Plus de 150 versets organisés en 20 thèmes, avec options de filtre et favoris pour méditation et étude.</div></div>
+
+<div class="feature"><div class="feature-icon">💝</div><div class="feature-title">Tracker Sadaqa</div>
+<div class="feature-desc">Suivi complet de vos dons, historique et notifications pour rester constant dans vos actes de charité.</div></div>
+
+<div class="feature"><div class="feature-icon">🎯</div><div class="feature-title">Objectifs</div>
+<div class="feature-desc">Personnalisables pour prières, dhikr et lecture du Coran, avec rappels motivants.</div></div>
+
+<div class="feature"><div class="feature-icon">📊</div><div class="feature-title">Statistiques</div>
+<div class="feature-desc">Visualisation claire de votre progression quotidienne, hebdomadaire et mensuelle pour rester motivé.</div></div>
+</div>
+</div>
+
+<!-- Quranic Verse -->
+
+<div class="verse-box">
+<div class="verse-arabic">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+<div class="verse-translation">Par le rappel d'Allah les cœurs s'apaisent</div>
+<div class="verse-reference">Sourate Ar-Ra'd (13:28)</div>
+</div>
+
+<!-- Contact Form -->
+
+<section class="dark reveal">
+<h2>Contactez-nous</h2>
+<form action="mailto:oumoundaou2795@gmail.com" method="post" enctype="text/plain">
+<input type="text" id="name" name="name" placeholder="Nom" required>
+<input type="email" id="email" name="email" placeholder="Email" required>
+<textarea id="message" name="message" rows="5" placeholder="Message" required></textarea>
+<button class="btn" type="submit">Envoyer</button>
+</form>
+<p style="text-align:center; margin-top:15px; color:#f5e6ea; font-size:14px;">
+Si Noor Journal aide ne serait-ce qu'une personne à se rapprocher d'Allah, notre mission est accomplie 🤍
+</p>
+</section>
+
+<!-- CTA -->
+
+<section class="reveal">
+<h2>Commence aujourd'hui</h2>
+<p>Noor Journal, c'est pour avancer vers Allah, un verset, une prière, un dhikr à la fois.</p>
+<a class="btn" href="#">Télécharger</a>
+</section>
+
+<!-- Footer -->
+
+<footer>
+<p>Suggestions et idées pour améliorer l'application : bienvenues 🤍</p>
+<p>© Noor Journal</p>
+</footer>
+</div>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add("show");}
+});
+});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
